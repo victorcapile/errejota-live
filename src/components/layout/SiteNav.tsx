@@ -94,7 +94,7 @@ export function SiteNav() {
                       }
                     : undefined
                 }
-                className={`inline-flex h-8 items-center gap-1.5 border-b-2 px-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] transition-colors ${
+                className={`inline-flex h-8 items-center gap-1.5 border-b-2 px-0.5 font-sans text-[10px] font-medium uppercase tracking-[0.14em] transition-colors ${
                   active
                     ? "text-foreground"
                     : "border-transparent text-muted hover:border-line hover:text-foreground"

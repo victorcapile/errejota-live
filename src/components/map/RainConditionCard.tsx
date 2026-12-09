@@ -71,10 +71,10 @@ function RainValue({
         className="size-1.5 shrink-0 rounded-[1px]"
         style={{ background: color }}
       />
-      <span className="font-mono text-[10px] font-medium tabular-nums text-foreground">
+      <span className="font-sans text-[10px] font-medium tabular-nums text-foreground">
         {mm === null ? "—" : `${mm.toLocaleString("pt-BR")} mm`}
       </span>
-      <span className="font-mono text-[9px] uppercase tracking-[0.08em] text-muted">
+      <span className="font-sans text-[9px] uppercase tracking-[0.08em] text-muted">
         ({rainWindowLabel(window)})
       </span>
     </span>
@@ -95,10 +95,10 @@ function CompactFloodRisk({
       className="flex shrink-0 flex-col items-end gap-0.5 text-right"
       title={floodRiskTitle(assessment)}
     >
-      <span className="font-mono text-[8px] font-medium uppercase tracking-[0.12em] text-muted">
+      <span className="font-sans text-[8px] font-medium uppercase tracking-[0.12em] text-muted">
         Risco de alagamento
       </span>
-      <span className="inline-flex items-center gap-1 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-foreground">
+      <span className="inline-flex items-center gap-1 font-sans text-[9px] font-semibold uppercase tracking-[0.08em] text-foreground">
         <span
           aria-hidden
           className="size-1.5 rounded-[1px]"
@@ -152,12 +152,12 @@ export function RainConditionSummary({
       <RainIcon mm={condition.rain1hMm} />
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-2">
-          <p className="truncate font-mono text-[10px] font-semibold uppercase tracking-[0.1em] leading-snug text-foreground">
+          <p className="truncate font-sans text-[10px] font-semibold uppercase tracking-[0.1em] leading-snug text-foreground">
             {headline}
           </p>
           {showRisk ? <CompactFloodRisk assessment={assessment} /> : null}
         </div>
-        <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[8px] leading-tight text-muted">
+        <div className="mt-1 flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 font-sans text-[8px] leading-tight text-muted">
           <RainValue
             window="1h"
             mm={condition.rain1hMm}
@@ -209,7 +209,7 @@ export function RainConditionCard({
   condition: NeighborhoodCondition;
 }) {
   return (
-    <div className="rain-card-enter border-y border-line bg-card px-3 py-2">
+    <div className="rain-card-enter rounded-xl border border-line bg-card px-3 py-2.5 shadow-sm">
       <RainConditionSummary condition={condition} />
     </div>
   );

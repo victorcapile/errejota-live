@@ -42,7 +42,7 @@ function KindChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex items-center gap-1 border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors ${
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 font-sans text-[10px] font-medium transition-colors ${
         active
           ? "border-foreground bg-foreground text-background"
           : "border-line bg-transparent text-muted hover:border-foreground/40 hover:text-foreground"
@@ -97,15 +97,15 @@ export function SafetyFacilityListPanel({
 
   return (
     <div
-      className="panel-enter absolute inset-x-0 bottom-0 z-20 flex h-[38dvh] min-h-56 max-h-[22rem] w-full flex-col border-t-2 bg-card pb-[env(safe-area-inset-bottom)] lg:inset-y-0 lg:right-0 lg:left-auto lg:h-auto lg:min-h-0 lg:max-h-none lg:w-[23rem] lg:border-l lg:border-t-0 lg:border-l-line"
+      className="panel-enter absolute inset-x-0 bottom-0 z-20 flex h-[38dvh] min-h-56 max-h-[22rem] w-full flex-col rounded-t-2xl border border-line border-t-2 bg-card pb-[env(safe-area-inset-bottom)] shadow-2xl lg:inset-y-4 lg:right-4 lg:left-auto lg:h-auto lg:min-h-0 lg:max-h-none lg:w-[23rem] lg:rounded-2xl lg:border lg:border-t-2"
       style={{ borderTopColor: "var(--stage-color, var(--theme-accent))" }}
     >
       <div className="flex items-start justify-between gap-3 border-b border-line px-4 py-3">
         <div className="min-w-0">
-          <h3 className="font-editorial text-xl font-semibold leading-tight text-foreground">
+          <h3 className="font-sans text-xl font-semibold leading-tight text-foreground">
             {title}
           </h3>
-          <p className="mt-1 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+          <p className="mt-1 truncate font-sans text-[9px] uppercase tracking-[0.14em] text-muted">
             {subtitle}
           </p>
         </div>
@@ -113,7 +113,7 @@ export function SafetyFacilityListPanel({
           type="button"
           onClick={onClose}
           aria-label="Fechar ajuda"
-          className="grid size-7 shrink-0 place-items-center rounded-[2px] border border-line text-muted transition-colors hover:text-accent"
+          className="grid size-7 shrink-0 place-items-center rounded-lg border border-line text-muted transition-colors hover:text-accent"
         >
           <X aria-hidden className="size-3.5" />
         </button>
@@ -141,19 +141,19 @@ export function SafetyFacilityListPanel({
 
       <div className="min-h-0 flex-1 overflow-y-auto px-2 py-2">
         {status === "loading" ? (
-          <p className="px-2 py-3 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+          <p className="px-2 py-3 font-sans text-[9px] uppercase tracking-[0.1em] text-muted">
             Carregando equipamentos…
           </p>
         ) : null}
         {status === "error" ? (
           <div className="px-2 py-3">
-            <p className="font-mono text-[9px] uppercase tracking-[0.1em] text-red-600 dark:text-red-300">
+            <p className="font-sans text-[9px] uppercase tracking-[0.1em] text-red-600 dark:text-red-300">
               Não foi possível carregar os equipamentos.
             </p>
             <button
               type="button"
               onClick={onRetry}
-              className="mt-2 border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground/40 hover:text-accent"
+              className="mt-2 border border-line px-2.5 py-1 font-sans text-[9px] uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground/40 hover:text-accent"
             >
               Tentar novamente
             </button>
@@ -164,7 +164,7 @@ export function SafetyFacilityListPanel({
             <span className="grid size-9 place-items-center border border-line text-muted">
               <ShieldCheck aria-hidden className="size-4" />
             </span>
-            <p className="font-editorial text-lg font-semibold text-foreground">
+            <p className="font-sans text-lg font-semibold text-foreground">
               Nenhum equipamento
             </p>
             <p className="max-w-xs text-xs leading-relaxed text-muted">
@@ -177,10 +177,10 @@ export function SafetyFacilityListPanel({
               <section key={group.slug}>
                 {showGroupHeaders ? (
                   <div className="flex items-baseline justify-between gap-2 border-b border-line pb-1.5">
-                    <h3 className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
+                    <h3 className="font-sans text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
                       {group.name}
                     </h3>
-                    <span className="font-mono text-[8px] tabular-nums text-muted">
+                    <span className="font-sans text-[8px] tabular-nums text-muted">
                       {group.facilities.length}
                     </span>
                   </div>
@@ -225,7 +225,7 @@ export function SafetyFacilityListPanel({
                             <span className="block truncate text-[11px] font-medium">
                               {facility.name}
                             </span>
-                            <span className="block truncate font-mono text-[9px] uppercase tracking-[0.06em] text-muted">
+                            <span className="block truncate font-sans text-[9px] uppercase tracking-[0.06em] text-muted">
                               {SAFETY_FACILITY_KIND_SINGULAR[facility.kind]}
                             </span>
                           </span>

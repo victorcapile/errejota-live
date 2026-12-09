@@ -71,7 +71,7 @@ export function StageBanner() {
         style={{ backgroundColor: "#57534e", color: "#ffffff" }}
       >
         <div className="mx-auto flex h-8 max-w-[1600px] items-center gap-2 px-3 sm:gap-3 sm:px-6">
-          <span className="inline-flex shrink-0 items-center gap-2 border-r border-white/30 pr-2.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em]">
+          <span className="inline-flex shrink-0 items-center gap-2 border-r border-white/30 pr-2.5 font-sans text-[9px] font-semibold uppercase tracking-[0.16em]">
             <span aria-hidden className="size-1.5 bg-white/85" />
             Estágio indisponível
           </span>
@@ -113,7 +113,7 @@ export function StageBanner() {
     >
       <div className="mx-auto flex h-8 max-w-[1600px] items-center gap-2 px-3 sm:gap-3 sm:px-6">
         <span
-          className="inline-flex shrink-0 items-center gap-2 border-r pr-2.5 font-mono text-[9px] font-semibold uppercase tracking-[0.16em]"
+          className="inline-flex shrink-0 items-center gap-2 border-r pr-2.5 font-sans text-[9px] font-semibold uppercase tracking-[0.16em]"
           style={{ borderColor: `${foreground}44` }}
         >
           <span
@@ -130,7 +130,7 @@ export function StageBanner() {
           {" "}
           {stage.message || description}
         </span>
-        <span className="hidden shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] opacity-75 sm:inline">
+        <span className="hidden shrink-0 font-sans text-[9px] uppercase tracking-[0.12em] opacity-75 sm:inline">
           {isManual ? "fonte manual (admin)" : stage.sourceLabel}
           {effectiveText ? ` · vigente desde ${effectiveText}` : ""}
         </span>

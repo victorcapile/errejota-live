@@ -61,10 +61,10 @@ function InfoItem({
 }) {
   return (
     <div className="min-w-0">
-      <dt className="font-mono text-[8px] font-semibold uppercase tracking-[0.14em] text-muted">
+      <dt className="font-sans text-[8px] font-semibold uppercase tracking-[0.14em] text-muted">
         {label}
       </dt>
-      <dd className="mt-0.5 break-words font-mono text-[10px] leading-snug text-foreground">
+      <dd className="mt-0.5 break-words font-sans text-[10px] leading-snug text-foreground">
         {children}
       </dd>
     </div>
@@ -98,18 +98,18 @@ export function SafetyFacilityCard({
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-1.5">
             <span
-              className="inline-flex items-center px-1.5 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-white"
+              className="inline-flex items-center px-1.5 py-0.5 font-sans text-[8px] font-semibold uppercase tracking-[0.1em] text-white"
               style={{ backgroundColor: color }}
             >
               {SAFETY_FACILITY_KIND_SINGULAR[facility.kind]}
             </span>
             {neighborhoodName ? (
-              <span className="truncate font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+              <span className="truncate font-sans text-[9px] uppercase tracking-[0.1em] text-muted">
                 {neighborhoodName}
               </span>
             ) : null}
           </div>
-          <h3 className="mt-1.5 font-editorial text-xl font-semibold leading-tight text-foreground">
+          <h3 className="mt-1.5 font-sans text-xl font-semibold leading-tight text-foreground">
             {facility.name}
           </h3>
           {facility.address ? (
@@ -122,7 +122,7 @@ export function SafetyFacilityCard({
           type="button"
           onClick={onClose}
           aria-label="Fechar equipamento"
-          className="grid size-7 shrink-0 place-items-center rounded-[2px] border border-line text-muted transition-colors hover:text-accent"
+          className="grid size-7 shrink-0 place-items-center rounded-lg border border-line text-muted transition-colors hover:text-accent"
         >
           <X aria-hidden className="size-3.5" />
         </button>
@@ -163,7 +163,7 @@ export function SafetyFacilityCard({
             href={link}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1 font-mono text-[9px] uppercase tracking-[0.08em] text-foreground hover:text-accent"
+            className="mt-3 inline-flex items-center gap-1 font-sans text-[9px] uppercase tracking-[0.08em] text-foreground hover:text-accent"
           >
             <ExternalLink aria-hidden className="size-3" />
             Ver referência do abrigo
@@ -180,7 +180,7 @@ export function SafetyFacilityCard({
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex h-9 w-full items-center justify-center gap-1.5 border border-foreground bg-foreground font-mono text-[9px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-accent"
+          className="inline-flex h-9 w-full items-center justify-center gap-1.5 border border-foreground bg-foreground font-sans text-[9px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-accent"
         >
           <ExternalLink aria-hidden className="size-3.5" />
           Abrir no Google Maps

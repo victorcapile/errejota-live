@@ -402,7 +402,7 @@ export function WelcomeTour({ sidebarOpen, onSidebarChange }: Props) {
         />
         <div className="p-3">
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[8px] uppercase tracking-[0.16em] text-muted">
+            <span className="font-sans text-[8px] uppercase tracking-[0.16em] text-muted">
               v2.0 · Tour {stepIndex}/{TOUR_STEPS.length}
             </span>
             <button
@@ -417,7 +417,7 @@ export function WelcomeTour({ sidebarOpen, onSidebarChange }: Props) {
 
           <h2
             id="welcome-tour-title"
-            className="mt-2 font-editorial text-lg font-semibold tracking-tight sm:text-xl"
+            className="mt-2 font-sans text-lg font-semibold tracking-tight sm:text-xl"
           >
             {step?.title}
           </h2>
@@ -429,7 +429,7 @@ export function WelcomeTour({ sidebarOpen, onSidebarChange }: Props) {
             <button
               type="button"
               onClick={dismiss}
-              className="font-mono text-[8px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="font-sans text-[8px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               Pular
             </button>
@@ -438,7 +438,7 @@ export function WelcomeTour({ sidebarOpen, onSidebarChange }: Props) {
                 <button
                   type="button"
                   onClick={previous}
-                  className="inline-flex h-7 items-center border border-line px-2.5 font-mono text-[8px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                  className="inline-flex h-7 items-center border border-line px-2.5 font-sans text-[8px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   Voltar
                 </button>
@@ -447,7 +447,7 @@ export function WelcomeTour({ sidebarOpen, onSidebarChange }: Props) {
                 ref={primaryRef}
                 type="button"
                 onClick={next}
-                className="inline-flex h-7 items-center gap-1 bg-foreground px-2.5 font-mono text-[8px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+                className="inline-flex h-7 items-center gap-1 bg-foreground px-2.5 font-sans text-[8px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
               >
                 {isLast ? "Concluir" : "Próximo"}
                 <ArrowRight aria-hidden className="size-2.5" />

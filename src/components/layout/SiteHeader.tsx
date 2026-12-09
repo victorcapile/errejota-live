@@ -24,14 +24,14 @@ export function SiteHeader() {
           className="group flex shrink-0 items-center gap-2.5 justify-self-start"
           aria-label="errejota.live — página inicial"
         >
-          <span className="relative grid size-8 place-items-center rounded-[2px] bg-brand text-background transition-colors group-hover:bg-brand-strong">
+          <span className="relative grid size-8 place-items-center rounded-lg bg-brand text-background transition-colors group-hover:bg-brand-strong">
             <Eye aria-hidden className="size-4" />
           </span>
           <span className="leading-none max-[399px]:hidden">
             <span className="block font-editorial text-lg font-semibold tracking-tight text-foreground sm:text-xl">
               errejota<span className="text-accent">.</span>live
             </span>
-            <span className="mt-1 hidden font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-muted lg:block">
+            <span className="mt-1 hidden font-sans text-[9px] font-medium uppercase tracking-[0.18em] text-muted lg:block">
               Rio de Janeiro · atlas urbano
             </span>
           </span>

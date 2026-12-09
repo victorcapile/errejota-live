@@ -54,7 +54,7 @@ export function CameraDossierPanel({
     <div
       aria-hidden={!open}
       inert={!open}
-      className={`absolute inset-x-0 bottom-0 z-20 flex h-[38dvh] min-h-56 max-h-[22rem] w-full flex-col border-t-2 bg-card pb-[env(safe-area-inset-bottom)] transition-transform duration-300 ease-out motion-reduce:transition-none lg:inset-y-0 lg:right-0 lg:left-auto lg:h-auto lg:min-h-0 lg:max-h-none lg:w-[23rem] lg:border-l lg:border-t-0 lg:border-l-line ${
+      className={`absolute inset-x-0 bottom-0 z-20 flex h-[38dvh] min-h-56 max-h-[22rem] w-full flex-col rounded-t-2xl border border-line border-t-2 bg-card pb-[env(safe-area-inset-bottom)] shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none lg:inset-y-4 lg:right-4 lg:left-auto lg:h-auto lg:min-h-0 lg:max-h-none lg:w-[23rem] lg:rounded-2xl lg:border lg:border-t-2 ${
         open
           ? "translate-y-0 pointer-events-auto lg:translate-x-0"
           : "translate-y-[calc(100%_+_1rem)] pointer-events-none lg:translate-y-0 lg:translate-x-[calc(100%_+_1rem)]"
@@ -64,10 +64,10 @@ export function CameraDossierPanel({
     >
       <div className="flex items-center justify-between gap-3 border-b border-line px-4 py-3">
         <div className="min-w-0">
-          <h3 className="font-editorial text-xl font-semibold leading-tight text-foreground">
+          <h3 className="font-sans text-xl font-semibold leading-tight text-foreground">
             {neighborhood.name}
           </h3>
-          <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+          <p className="mt-1 font-sans text-[9px] uppercase tracking-[0.14em] text-muted">
             {neighborhood.regionName}
           </p>
         </div>
@@ -75,7 +75,7 @@ export function CameraDossierPanel({
           type="button"
           onClick={onClose}
           aria-label="Fechar dossiê"
-          className="grid size-7 shrink-0 place-items-center rounded-[2px] border border-line text-muted transition-colors hover:text-accent"
+          className="grid size-7 shrink-0 place-items-center rounded-lg border border-line text-muted transition-colors hover:text-accent"
         >
           <X className="size-3.5" />
         </button>
@@ -86,17 +86,17 @@ export function CameraDossierPanel({
             <RainConditionSummary condition={condition} />
           </div>
         ) : conditionStatus === "loading" ? (
-          <p className="mb-4 border-y border-line py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+          <p className="mb-4 border-y border-line py-2 font-sans text-[9px] uppercase tracking-[0.1em] text-muted">
             Carregando chuva…
           </p>
         ) : conditionStatus === "error" ? (
-          <p className="mb-4 border-y border-line py-2 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+          <p className="mb-4 border-y border-line py-2 font-sans text-[9px] uppercase tracking-[0.1em] text-muted">
             Sem dados de chuva no momento.
           </p>
         ) : null}
         <section>
           <div className="flex items-baseline justify-between gap-2">
-            <h4 className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
+            <h4 className="font-sans text-[9px] uppercase tracking-[0.18em] text-muted">
               Câmeras neste bairro
             </h4>
             {onlineCount + offlineCount > 0 ? (
@@ -158,7 +158,7 @@ export function CameraDossierPanel({
                         </span>
                       </span>
                       {offline ? (
-                        <span className="mt-0.5 shrink-0 border border-line px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.08em] text-muted">
+                        <span className="mt-0.5 shrink-0 border border-line px-1.5 py-0.5 font-sans text-[8px] uppercase tracking-[0.08em] text-muted">
                           offline
                         </span>
                       ) : null}

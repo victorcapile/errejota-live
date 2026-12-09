@@ -15,7 +15,7 @@ export function ThemeToggle() {
     return (
       <div
         aria-hidden
-        className="h-8 w-[118px] shrink-0 border border-line"
+        className="h-8 w-[118px] shrink-0 rounded-lg border border-line"
       />
     );
   }
@@ -24,7 +24,7 @@ export function ThemeToggle() {
     <div
       role="group"
       aria-label="Tema da interface"
-      className="inline-flex h-8 shrink-0 items-center border border-line"
+      className="inline-flex h-8 shrink-0 items-center gap-0.5 overflow-hidden rounded-lg border border-line p-0.5"
     >
       <button
         type="button"
@@ -34,7 +34,7 @@ export function ThemeToggle() {
           }
         }}
         aria-pressed={!isDark}
-        className={`inline-flex h-full items-center gap-1.5 px-2 font-mono text-[9px] uppercase tracking-[0.12em] transition-colors ${
+        className={`inline-flex h-full items-center gap-1.5 rounded-md px-2 font-sans text-[9px] uppercase tracking-[0.12em] transition-colors ${
           !isDark
             ? "bg-foreground text-background"
             : "text-muted hover:text-foreground"
@@ -51,7 +51,7 @@ export function ThemeToggle() {
           }
         }}
         aria-pressed={isDark}
-        className={`inline-flex h-full items-center gap-1.5 border-l border-line px-2 font-mono text-[9px] uppercase tracking-[0.12em] transition-colors ${
+        className={`inline-flex h-full items-center gap-1.5 rounded-md px-2 font-sans text-[9px] uppercase tracking-[0.12em] transition-colors ${
           isDark
             ? "bg-foreground text-background"
             : "text-muted hover:text-foreground"

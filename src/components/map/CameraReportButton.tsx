@@ -161,11 +161,11 @@ export function CameraReportButton({ camera }: { camera: Camera }) {
                   <div className="min-w-0 flex-1">
                     <h2
                       id={titleId}
-                      className="font-editorial text-xl font-semibold leading-tight"
+                      className="font-sans text-xl font-semibold leading-tight"
                     >
                       Reportar problema
                     </h2>
-                    <p className="mt-1 line-clamp-2 font-mono text-[9px] uppercase tracking-[0.08em] leading-snug text-muted">
+                    <p className="mt-1 line-clamp-2 font-sans text-[9px] uppercase tracking-[0.08em] leading-snug text-muted">
                       {camera.name}
                     </p>
                   </div>
@@ -173,7 +173,7 @@ export function CameraReportButton({ camera }: { camera: Camera }) {
                     type="button"
                     onClick={close}
                     aria-label="Fechar"
-                    className="grid size-7 shrink-0 place-items-center rounded-[2px] border border-line text-muted transition-colors hover:text-accent"
+                    className="grid size-7 shrink-0 place-items-center rounded-lg border border-line text-muted transition-colors hover:text-accent"
                   >
                     <X aria-hidden className="size-3.5" />
                   </button>
@@ -186,7 +186,7 @@ export function CameraReportButton({ camera }: { camera: Camera }) {
                         <CheckCircle2 aria-hidden className="size-6" />
                       </span>
                       <div>
-                        <p className="font-editorial text-xl font-semibold">
+                        <p className="font-sans text-xl font-semibold">
                           Relato enviado
                         </p>
                         <p className="mt-1 text-xs leading-relaxed text-muted">
@@ -197,7 +197,7 @@ export function CameraReportButton({ camera }: { camera: Camera }) {
                       <button
                         type="button"
                         onClick={close}
-                        className="mt-1 inline-flex h-9 items-center justify-center border border-line px-4 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground/40 hover:text-accent"
+                        className="mt-1 inline-flex h-9 items-center justify-center border border-line px-4 font-sans text-[9px] font-semibold uppercase tracking-[0.1em] text-foreground transition-colors hover:border-foreground/40 hover:text-accent"
                       >
                         Fechar
                       </button>
@@ -211,7 +211,7 @@ export function CameraReportButton({ camera }: { camera: Camera }) {
                       }}
                     >
                       <fieldset>
-                        <legend className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
+                        <legend className="font-sans text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
                           O que está errado?
                         </legend>
                         <div className="mt-2 grid gap-1">
@@ -255,7 +255,7 @@ export function CameraReportButton({ camera }: { camera: Camera }) {
                                 </span>
                                 <span
                                   aria-hidden
-                                  className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded-[2px] border ${
+                                  className={`mt-0.5 grid size-4 shrink-0 place-items-center rounded-lg border ${
                                     selected
                                       ? "border-foreground bg-foreground text-background"
                                       : "border-line"
@@ -272,7 +272,7 @@ export function CameraReportButton({ camera }: { camera: Camera }) {
                       </fieldset>
 
                       <label className="block">
-                        <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
+                        <span className="font-sans text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
                           Observação{" "}
                           <span className="font-normal normal-case tracking-normal">
                             (opcional)
@@ -283,10 +283,10 @@ export function CameraReportButton({ camera }: { camera: Camera }) {
                           onChange={(event) => setNote(event.target.value)}
                           rows={3}
                           maxLength={500}
-                          className="mt-1.5 min-h-20 w-full resize-y rounded-[2px] border border-line bg-background px-3 py-2.5 text-xs leading-relaxed text-foreground outline-none transition-colors focus:border-accent"
+                          className="mt-1.5 min-h-20 w-full resize-y rounded-lg border border-line bg-background px-3 py-2.5 text-xs leading-relaxed text-foreground outline-none transition-colors focus:border-accent"
                           placeholder="Ex.: a imagem está congelada desde ontem."
                         />
-                        <span className="mt-1 block text-right font-mono text-[8px] tabular-nums text-muted">
+                        <span className="mt-1 block text-right font-sans text-[8px] tabular-nums text-muted">
                           {note.length}/500
                         </span>
                       </label>
@@ -304,7 +304,7 @@ export function CameraReportButton({ camera }: { camera: Camera }) {
                       />
 
                       {error ? (
-                        <p className="border border-red-300/50 bg-red-500/10 px-3 py-2 font-mono text-[9px] text-red-700 dark:text-red-300">
+                        <p className="border border-red-300/50 bg-red-500/10 px-3 py-2 font-sans text-[9px] text-red-700 dark:text-red-300">
                           {error}
                         </p>
                       ) : null}
@@ -317,7 +317,7 @@ export function CameraReportButton({ camera }: { camera: Camera }) {
                       <button
                         type="submit"
                         disabled={status === "sending"}
-                        className="inline-flex h-10 w-full items-center justify-center gap-2 bg-foreground font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-accent disabled:opacity-50"
+                        className="inline-flex h-10 w-full items-center justify-center gap-2 bg-foreground font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-accent disabled:opacity-50"
                       >
                         {status === "sending" ? (
                           <Loader2

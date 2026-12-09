@@ -180,7 +180,7 @@ function Stat({
   label: string;
 }) {
   return (
-    <div className="border border-line p-2.5">
+    <div className="rounded-lg border border-line p-2.5">
       <p className="font-editorial text-xl font-semibold tabular-nums tracking-tight sm:text-2xl">
         {value}
       </p>
@@ -195,8 +195,8 @@ export default function AboutPage() {
   return (
     <>
       <article className="relative overflow-hidden">
-        <section className="relative mx-auto max-w-[1400px] px-4 pb-8 pt-8 sm:px-6 lg:pb-24 lg:pt-20">
-          <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+        <section className="relative mx-auto max-w-[1400px] px-4 pb-5 pt-5 sm:px-6 lg:pb-16 lg:pt-14">
+          <div className="grid items-center gap-6 lg:grid-cols-[1.05fr_0.95fr]">
             <div>
               <p className="font-mono text-[9px] font-medium uppercase tracking-[0.2em] text-muted">
                 Sobre o errejota.live
@@ -211,22 +211,22 @@ export default function AboutPage() {
               </p>
 
               <div className="mt-5 flex flex-wrap gap-1.5 text-[10px] text-muted">
-                <span className="border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
+                <span className="rounded-md border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
                   Versão {VERSION}
                 </span>
-                <span className="border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
+                <span className="rounded-md border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
                   Rio de Janeiro · RJ
                 </span>
-                <span className="border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
+                <span className="rounded-md border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
                   {DATA.cameras.toLocaleString("pt-BR")} câmeras
                 </span>
-                <span className="border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
+                <span className="rounded-md border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
                   {DATA.publicEquipment} equipamentos públicos
                 </span>
-                <span className="border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
+                <span className="rounded-md border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
                   {DATA.rainStations} estações de chuva
                 </span>
-                <span className="border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
+                <span className="rounded-md border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]">
                   {DATA.sources} fontes
                 </span>
               </div>
@@ -234,7 +234,7 @@ export default function AboutPage() {
               <div className="mt-6 flex flex-wrap gap-2">
                 <Link
                   href="/"
-                  className="inline-flex h-10 items-center gap-2 bg-foreground px-4 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-accent"
+                  className="inline-flex h-10 items-center gap-2 bg-foreground px-4 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-stage"
                 >
                   Abrir o mapa
                   <ArrowRight aria-hidden className="size-4" />
@@ -243,7 +243,7 @@ export default function AboutPage() {
             </div>
 
             <div className="relative lg:justify-self-end">
-              <div className="w-full max-w-xl border border-line bg-card p-4 sm:p-5">
+              <div className="w-full max-w-xl rounded-2xl border border-line bg-card p-4 sm:p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-muted">
@@ -253,7 +253,7 @@ export default function AboutPage() {
                       Dados públicos, em um mapa
                     </p>
                   </div>
-                  <span className="border border-line px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-muted">
+                  <span className="rounded-md border border-line px-2 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.1em] text-muted">
                     v{VERSION}
                   </span>
                 </div>
@@ -276,7 +276,7 @@ export default function AboutPage() {
                   <Stat value={String(DATA.sources)} label="fontes" />
                 </div>
 
-                <div className="relative mt-4 hidden h-20 overflow-hidden border border-line bg-background sm:block sm:h-28">
+                <div className="relative mt-4 hidden h-20 overflow-hidden rounded-xl border border-line bg-background sm:block sm:h-28">
                   <div
                     aria-hidden
                     className="absolute inset-0 opacity-70"
@@ -287,7 +287,7 @@ export default function AboutPage() {
                     }}
                   />
                   <span className="absolute left-[18%] top-[30%] size-2 rounded-full bg-brand" />
-                  <span className="absolute left-[44%] top-[56%] size-1.5 rounded-full bg-accent" />
+                  <span className="absolute left-[44%] top-[56%] size-1.5 rounded-full bg-stage" />
                   <span className="absolute left-[68%] top-[36%] size-2 rounded-full bg-[#7c3aed]" />
                   <span className="absolute left-[79%] top-[70%] size-1.5 rounded-full bg-emerald-500" />
                   <span className="absolute left-[30%] top-[74%] size-1.5 rounded-full bg-brand/70" />
@@ -307,7 +307,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:py-16">
+        <section className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 lg:py-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
               eyebrow="O que está no mapa"
@@ -326,10 +326,10 @@ export default function AboutPage() {
               return (
                 <div
                   key={feature.title}
-                  className="group relative overflow-hidden border border-line bg-card p-4 transition-colors last:col-span-2 hover:border-foreground/40 sm:p-5 xl:last:col-span-1"
+                  className="group relative overflow-hidden rounded-2xl border border-line bg-card p-4 transition-colors last:col-span-2 hover:border-foreground/40 sm:p-5 xl:last:col-span-1"
                 >
                   <div className="flex items-start justify-between gap-3">
-                    <span className="grid size-8 place-items-center border border-line text-accent sm:size-10">
+                    <span className="grid size-8 place-items-center rounded-lg border border-line text-stage sm:size-10">
                       <Icon aria-hidden className="size-5" />
                     </span>
                     <div className="text-right">
@@ -351,8 +351,8 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:py-16">
-          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+        <section className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 lg:py-10">
+          <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
             <div>
               <SectionHeading
                 eyebrow="Como funciona"
@@ -396,9 +396,9 @@ export default function AboutPage() {
                   return (
                     <div
                       key={item.title}
-                      className="border border-line bg-card p-3"
+                      className="rounded-2xl border border-line bg-card p-3"
                     >
-                      <Icon aria-hidden className="size-4 text-accent" />
+                      <Icon aria-hidden className="size-4 text-stage" />
                       <p className="mt-2 text-sm font-medium text-foreground">
                         {item.title}
                       </p>
@@ -411,12 +411,12 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="hidden border border-line bg-card p-4 sm:block sm:p-5">
+            <div className="hidden rounded-2xl border border-line bg-card p-4 sm:block sm:p-5">
               <div className="flex items-center justify-between border-b border-line/60 pb-3">
                 <p className="font-mono text-[9px] font-semibold uppercase tracking-[0.14em] text-muted">
                   Filtros
                 </p>
-                <span className="border border-line px-2 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-muted">
+                <span className="rounded-md border border-line px-2 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-muted">
                   Todas · 7.571
                 </span>
               </div>
@@ -472,11 +472,11 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:py-16">
+        <section className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 lg:py-10">
           <div className="grid gap-4">
-            <div className="border border-line bg-card p-4 sm:p-6">
+            <div className="rounded-2xl border border-line bg-card p-4 sm:p-6">
               <div className="flex items-start gap-3">
-                <span className="grid size-9 shrink-0 place-items-center border border-line text-accent sm:size-10">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-line text-stage sm:size-10">
                   <CloudRain aria-hidden className="size-4 sm:size-5" />
                 </span>
                 <div className="min-w-0">
@@ -541,7 +541,7 @@ export default function AboutPage() {
                       href="https://alertario.rio.rj.gov.br/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-foreground hover:text-accent"
+                      className="text-foreground hover:text-stage"
                     >
                       Alerta Rio
                     </a>
@@ -550,7 +550,7 @@ export default function AboutPage() {
                       href="https://cor.rio/"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-foreground hover:text-accent"
+                      className="text-foreground hover:text-stage"
                     >
                       COR-Rio
                     </a>{" "}
@@ -565,10 +565,10 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="border border-line bg-card p-4 sm:p-5">
+            <div className="rounded-2xl border border-line bg-card p-4 sm:p-5">
               <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-start">
                 <div className="flex items-start gap-3">
-                  <span className="grid size-9 shrink-0 place-items-center border border-line text-accent">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-line text-stage">
                     <Building2 aria-hidden className="size-4" />
                   </span>
                   <div className="min-w-0">
@@ -588,7 +588,7 @@ export default function AboutPage() {
                     (item) => (
                       <span
                         key={item}
-                        className="border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]"
+                        className="rounded-md border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em]"
                       >
                         {item}
                       </span>
@@ -604,7 +604,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:py-16">
+        <section className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 lg:py-10">
           <SectionHeading
             eyebrow="Roadmap"
             title="O caminho até aqui — e o próximo quarteirão."
@@ -622,9 +622,9 @@ export default function AboutPage() {
                   <div className="absolute left-0 top-0 grid size-9 place-items-center rounded-[2px] border border-foreground bg-foreground text-[10px] font-semibold text-background md:relative md:mb-4">
                     <CheckCircle2 aria-hidden className="size-4" />
                   </div>
-                  <div className="border border-line bg-card p-4">
+                  <div className="rounded-2xl border border-line bg-card p-4">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="border border-line px-2 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-muted">
+                      <span className="rounded-md border border-line px-2 py-0.5 font-mono text-[8px] font-semibold uppercase tracking-[0.1em] text-muted">
                         {phase.status}
                       </span>
                       <span className="font-mono text-[8px] tabular-nums text-muted">
@@ -640,7 +640,7 @@ export default function AboutPage() {
                     <ul className="mt-3 space-y-1.5 text-[10px] leading-relaxed text-muted">
                       {phase.items.map((item) => (
                         <li key={item} className="flex gap-1.5">
-                          <span className="mt-1 size-1 shrink-0 rounded-[1px] bg-accent" />
+                          <span className="mt-1 size-1 shrink-0 rounded-[1px] bg-stage" />
                           {item}
                         </li>
                       ))}
@@ -656,7 +656,7 @@ export default function AboutPage() {
             Depois: mais fontes, histórico e evolução do app.
           </div>
 
-          <div className="mt-6 overflow-hidden border border-line bg-card p-4 sm:p-6">
+          <div className="mt-6 overflow-hidden rounded-2xl border border-line bg-card p-4 sm:p-6">
             <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
               <div>
                 <p className="font-mono text-[9px] font-medium uppercase tracking-[0.18em] text-muted">
@@ -683,13 +683,13 @@ export default function AboutPage() {
                   ].map((label) => (
                     <span
                       key={label}
-                      className="inline-flex items-center gap-1.5 border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-muted"
+                      className="inline-flex items-center gap-1.5 rounded-md border border-line px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.08em] text-muted"
                     >
                       {label}
                     </span>
                   ))}
                 </div>
-                <span className="mt-3 inline-flex border border-line px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-muted">
+                <span className="mt-3 inline-flex rounded-md border border-line px-2.5 py-1 font-mono text-[9px] font-semibold uppercase tracking-[0.08em] text-muted">
                   No ar
                 </span>
               </div>
@@ -697,7 +697,7 @@ export default function AboutPage() {
                 {EQUIPMENT.map(({ label, icon: Icon }) => (
                   <div
                     key={label}
-                    className="grid size-14 place-items-center border border-line text-accent sm:size-20"
+                    className="grid size-14 place-items-center rounded-lg border border-line text-stage sm:size-20"
                     title={label}
                   >
                     <Icon aria-hidden className="size-6" />
@@ -708,7 +708,7 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1400px] px-4 py-8 sm:px-6 lg:py-16">
+        <section className="mx-auto max-w-[1400px] px-4 py-5 sm:px-6 lg:py-10">
           <SectionHeading
             eyebrow="Princípios"
             title="Dados públicos, com fonte e contexto."
@@ -740,9 +740,9 @@ export default function AboutPage() {
               return (
                 <div
                   key={item.title}
-                  className="border border-line bg-card p-4 sm:p-5"
+                  className="rounded-2xl border border-line bg-card p-4 sm:p-5"
                 >
-                  <Icon aria-hidden className="size-4 text-accent" />
+                  <Icon aria-hidden className="size-4 text-stage" />
                   <p className="mt-2 text-xs font-semibold sm:text-sm">{item.title}</p>
                   <p className="mt-1 text-[10px] leading-relaxed text-muted sm:text-xs">
                     {item.text}
@@ -752,7 +752,7 @@ export default function AboutPage() {
             })}
           </div>
 
-          <div className="mt-8 flex flex-col items-start justify-between gap-4 border border-line bg-card p-4 sm:p-6 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl border border-line bg-card p-4 sm:p-6 sm:flex-row sm:items-center">
             <div>
               <p className="font-editorial text-xl font-semibold">Fontes e atribuições</p>
               <p className="mt-1 text-[10px] leading-relaxed text-muted sm:text-xs">
@@ -767,7 +767,7 @@ export default function AboutPage() {
             <div className="flex flex-wrap gap-2">
               <Link
                 href="/"
-                className="inline-flex h-10 items-center gap-1.5 bg-foreground px-4 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-accent"
+                className="inline-flex h-10 items-center gap-1.5 bg-foreground px-4 font-mono text-[10px] font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-stage"
               >
                 <Map aria-hidden className="size-3.5" />
                 Abrir o mapa
@@ -784,7 +784,7 @@ export default function AboutPage() {
                 href="https://github.com/victorcapile/errejota-live"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-foreground hover:text-accent"
+                className="text-foreground hover:text-stage"
               >
                 GitHub
               </a>

@@ -109,7 +109,7 @@ function Chip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`inline-flex shrink-0 items-center gap-1.5 border px-2 py-1 font-mono text-[9px] uppercase tracking-[0.1em] transition-colors ${
+      className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 font-sans text-[11px] font-medium transition-colors ${
         active
           ? "border-foreground bg-foreground text-background"
           : "border-line bg-transparent text-muted hover:border-foreground/40 hover:text-foreground"
@@ -853,7 +853,7 @@ export function MapExplorer({
   const rightPanelOpen = dossierOpen || showSafety;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 top-8 z-[100] overflow-hidden bg-background lg:relative lg:inset-auto lg:z-auto lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
+    <div className="app-ui fixed inset-x-0 bottom-0 top-8 z-[100] overflow-hidden bg-background lg:relative lg:inset-auto lg:z-auto lg:flex lg:min-h-0 lg:flex-1 lg:flex-col">
       <div className="relative h-full w-full overflow-hidden lg:h-auto lg:min-h-0 lg:flex-1">
         {sidebarOpen ? (
           <button
@@ -868,7 +868,7 @@ export function MapExplorer({
             aria-hidden={!sidebarOpen}
             inert={!sidebarOpen}
             data-tour="index"
-            className={`absolute inset-y-0 left-0 z-40 flex w-[min(92vw,20rem)] flex-col overflow-hidden border-r border-line bg-card transition-transform duration-300 ease-out motion-reduce:transition-none lg:inset-y-0 lg:left-0 lg:w-[20rem] ${
+            className={`absolute inset-y-0 left-0 z-40 flex w-[min(92vw,20rem)] flex-col overflow-hidden rounded-r-2xl border-r border-line bg-card shadow-2xl transition-transform duration-300 ease-out motion-reduce:transition-none lg:inset-y-4 lg:left-4 lg:w-[20rem] lg:rounded-2xl lg:border ${
               sidebarOpen
                 ? "translate-x-0"
                 : "-translate-x-[calc(100%+1rem)]"
@@ -876,23 +876,20 @@ export function MapExplorer({
           >
             <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
             <div className="flex items-center justify-between gap-2 border-b border-line px-4 py-3 lg:hidden">
-              <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-muted">
-                Índice
+              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                Filtros
               </span>
               <ThemeToggle />
             </div>
 
             <div className="hidden items-center justify-between gap-2 border-b border-line px-4 py-3 lg:flex">
-              <span className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-muted">
-                Índice
-              </span>
-              <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-muted/70">
-                RJ · 2026
+              <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
+                Filtros
               </span>
             </div>
 
-            <div className="px-4 pb-4 pt-4">
-              <label className="flex items-center gap-2 border-b border-line pb-2 transition-colors focus-within:border-accent">
+            <div className="px-3 pb-3 pt-3">
+              <label className="flex items-center gap-2 rounded-xl border border-line bg-background px-3 shadow-sm transition-all focus-within:border-brand/50 focus-within:ring-2 focus-within:ring-brand/10">
                 <Search aria-hidden className="size-3.5 shrink-0 text-muted" />
                 <input
                   type="search"
@@ -906,21 +903,21 @@ export function MapExplorer({
                   }}
                   placeholder="Buscar câmera ou bairro"
                   aria-label="Buscar câmeras no mapa"
-                  className="h-7 min-w-0 flex-1 bg-transparent font-mono text-[11px] outline-none placeholder:uppercase placeholder:tracking-[0.08em] placeholder:text-muted/60 [&::-webkit-search-cancel-button]:hidden"
+                  className="h-10 min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted/60 [&::-webkit-search-cancel-button]:hidden"
                 />
                 {query ? (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Limpar busca"
-                    className="grid size-6 shrink-0 place-items-center text-muted transition-colors hover:text-foreground"
+                    className="grid size-7 shrink-0 place-items-center rounded-lg text-muted transition-colors hover:bg-brand/10 hover:text-brand"
                   >
                     <X aria-hidden className="size-3.5" />
                   </button>
                 ) : (
                   <kbd
                     aria-hidden
-                    className="hidden shrink-0 border border-line px-1.5 py-0.5 font-mono text-[8px] uppercase tracking-[0.08em] text-muted lg:inline-flex"
+                    className="hidden shrink-0 rounded-md border border-line bg-card px-1.5 py-0.5 text-[9px] font-medium text-muted lg:inline-flex"
                   >
                     Enter
                   </kbd>
@@ -930,7 +927,7 @@ export function MapExplorer({
 
             <div className="flex min-h-0 flex-1 flex-col px-4 pt-2 pb-4">
 
-              <h4 className="mt-0 font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
+              <h4 className="mt-0 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
                 Situação
               </h4>
               <div className="mt-2 flex flex-nowrap items-center gap-1">
@@ -965,7 +962,7 @@ export function MapExplorer({
                 </Chip>
               </div>
 
-              <h4 className="mt-4 font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
+              <h4 className="mt-4 font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
                 Região
               </h4>
               <div className="mt-2 flex flex-wrap gap-1">
@@ -997,10 +994,10 @@ export function MapExplorer({
               </div>
               <section className="mt-4 flex min-h-0 flex-1 flex-col border-t border-line/70 pt-3">
                 <div className="mb-3 flex items-center justify-between gap-2">
-                  <h4 className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
+                  <h4 className="font-sans text-[10px] font-semibold uppercase tracking-[0.12em] text-muted">
                     Bairros
                   </h4>
-                  <span className="font-mono text-[9px] tabular-nums text-muted">
+                  <span className="font-sans text-[10px] tabular-nums text-muted">
                     {visibleNeighborhoods.length}
                   </span>
                 </div>
@@ -1017,7 +1014,7 @@ export function MapExplorer({
                           }
                         : undefined
                     }
-                    className={`flex w-full items-center justify-between gap-2 border-b border-line/60 border-l-2 py-2 pl-2 text-left font-mono text-[10px] transition-colors ${
+                    className={`flex w-full items-center justify-between gap-2 rounded-lg border-l-2 px-2.5 py-2 text-left text-xs transition-colors ${
                       !neighborhood
                         ? "font-semibold text-foreground"
                         : "border-l-transparent text-muted hover:text-foreground"
@@ -1039,14 +1036,14 @@ export function MapExplorer({
                             }
                           : undefined
                       }
-                      className={`flex w-full items-center justify-between gap-2 border-b border-line/60 border-l-2 py-2 pl-2 text-left font-mono text-[10px] transition-colors ${
+                      className={`flex w-full items-center justify-between gap-2 rounded-lg border-l-2 px-2.5 py-2 text-left text-xs transition-colors ${
                         neighborhood === item.slug
                           ? "font-semibold text-foreground"
                           : "border-l-transparent text-muted hover:text-foreground"
                       }`}
                     >
                       <span className="min-w-0 truncate">{item.name}</span>
-                      <span className="shrink-0 font-mono text-[9px] tabular-nums text-muted">
+                      <span className="shrink-0 font-sans text-[10px] tabular-nums text-muted">
                         {camerasByNeighborhood.get(item.slug) ?? 0}
                       </span>
                     </button>
@@ -1098,7 +1095,7 @@ export function MapExplorer({
 
             <div className="shrink-0 border-t border-line px-4 py-3">
               <div className="flex items-center justify-between gap-2">
-                <p className="font-mono text-[9px] leading-relaxed tracking-[0.04em] text-muted">
+                <p className="text-[10px] leading-relaxed text-muted">
                   Desenvolvido por Victor Capilé ·{" "}
                   <a
                     href="https://github.com/victorcapile/errejota-live"
@@ -1111,7 +1108,7 @@ export function MapExplorer({
                 </p>
                 <Link
                   href="/sobre"
-                  className="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-muted transition-colors hover:text-foreground lg:hidden"
+                  className="shrink-0 text-[10px] font-medium uppercase tracking-[0.08em] text-muted transition-colors hover:text-foreground lg:hidden"
                 >
                   Sobre
                 </Link>
@@ -1125,7 +1122,7 @@ export function MapExplorer({
               onClick={() => setSidebarOpenPreference(false)}
               aria-label="Recolher menu"
               title="Recolher menu"
-              className="absolute left-[min(92vw,20rem)] top-1/2 z-50 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[2px] border border-line bg-card text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:left-[20rem]"
+              className="absolute left-[min(92vw,20rem)] top-1/2 z-50 grid size-7 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-line bg-card text-muted shadow-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:left-[21rem]"
             >
               <ChevronLeft aria-hidden className="size-4" />
             </button>
@@ -1172,7 +1169,7 @@ export function MapExplorer({
               onClick={() => setLocateRequest((request) => request + 1)}
               aria-label="Centralizar minha localização"
               title="Centralizar minha localização"
-              className={`absolute right-3 bottom-[calc(7rem+env(safe-area-inset-bottom))] z-10 grid size-8 place-items-center rounded-[2px] border border-line bg-card text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:bottom-auto lg:top-[8rem] ${
+              className={`absolute right-3 bottom-[calc(7rem+env(safe-area-inset-bottom))] z-10 grid size-8 place-items-center rounded-lg border border-line bg-card text-foreground transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:bottom-auto lg:top-[8rem] ${
                 rightPanelOpen
                   ? "lg:right-[calc(24rem+10px)]"
                   : "lg:right-[10px]"
@@ -1189,7 +1186,7 @@ export function MapExplorer({
                     : "lg:right-[10px]"
                 }`}
               >
-              <div className="pointer-events-auto flex h-7 max-w-full items-center gap-3 border border-line bg-card px-2.5 font-mono text-[9px] uppercase tracking-[0.1em]">
+              <div className="pointer-events-auto flex h-8 max-w-full items-center gap-3 rounded-full border border-line bg-card px-3 shadow-sm font-sans text-[10px] uppercase tracking-[0.08em]">
                 {camerasLoading ? (
                   <span className="text-muted">Carregando…</span>
                 ) : camerasError ? (
@@ -1269,7 +1266,7 @@ export function MapExplorer({
 
             {selectedSafetyFacility ? (
               <div
-                className="panel-enter absolute inset-x-0 bottom-0 z-30 flex h-[38dvh] min-h-56 max-h-[22rem] w-full flex-col border-t-2 bg-card pb-[env(safe-area-inset-bottom)] lg:inset-y-0 lg:right-0 lg:left-auto lg:h-auto lg:min-h-0 lg:max-h-none lg:w-[23rem] lg:border-l lg:border-t-0 lg:border-l-line"
+                className="panel-enter absolute inset-x-0 bottom-0 z-30 flex h-[38dvh] min-h-56 max-h-[22rem] w-full flex-col rounded-t-2xl border border-line border-t-2 bg-card pb-[env(safe-area-inset-bottom)] shadow-2xl lg:inset-y-4 lg:right-4 lg:left-auto lg:h-auto lg:min-h-0 lg:max-h-none lg:w-[23rem] lg:rounded-2xl lg:border lg:border-t-2"
                 style={{
                   borderTopColor:
                     "var(--stage-color, var(--theme-accent))",
@@ -1291,20 +1288,20 @@ export function MapExplorer({
                   aria-label="Abrir menu de filtros e bairros"
                   title="Abrir menu de filtros e bairros"
                   data-tour="index"
-                  className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] z-40 grid size-9 place-items-center rounded-[2px] border border-line bg-card text-foreground transition-colors hover:border-foreground/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden"
+                  className="absolute left-4 top-[max(1rem,env(safe-area-inset-top))] z-40 grid size-9 place-items-center rounded-lg border border-line bg-card text-foreground transition-colors hover:border-foreground/40 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:hidden"
                 >
                   <Menu aria-hidden className="size-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setSidebarOpenPreference(true)}
-                  aria-label="Abrir índice de filtros e bairros"
-                  title="Abrir índice"
+                  aria-label="Abrir filtros e bairros"
+                  title="Abrir filtros"
                   data-tour="index"
                   className="absolute inset-y-0 left-0 z-40 hidden w-10 flex-col items-center justify-between border-r border-line bg-card py-4 text-muted transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand lg:flex"
                 >
-                  <span className="font-mono text-[9px] uppercase tracking-[0.22em] [writing-mode:vertical-rl]">
-                    Índice
+                  <span className="font-sans text-[10px] font-semibold uppercase tracking-[0.16em] [writing-mode:vertical-rl]">
+                    Filtros
                   </span>
                   <ChevronRight aria-hidden className="size-4" />
                 </button>
@@ -1346,11 +1343,11 @@ function ShowToggle({
       aria-label={show ? labelOn : labelOff}
       title={show ? labelOn : labelOff}
       data-tour={dataTour}
-      className="flex w-full min-w-0 flex-col items-center gap-1 border border-line px-1 py-1.5 transition-colors hover:border-foreground/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+      className="flex w-full min-w-0 flex-col items-center gap-1 rounded-lg border border-line px-1 py-1.5 transition-colors hover:border-brand/40 hover:bg-background/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
     >
       <span
         aria-hidden
-        className={`grid size-7 shrink-0 place-items-center border transition-colors ${
+        className={`grid size-7 shrink-0 place-items-center rounded-md border transition-colors ${
           show
             ? "border-foreground bg-foreground text-background"
             : "border-line text-muted"
@@ -1359,7 +1356,7 @@ function ShowToggle({
         <Icon aria-hidden className="size-3.5" />
       </span>
       <span
-        className={`w-full truncate text-center font-mono text-[8px] uppercase tracking-[0.08em] leading-tight ${
+        className={`w-full truncate text-center text-[9px] font-medium leading-tight ${
           show ? "text-foreground" : "text-muted"
         }`}
       >
