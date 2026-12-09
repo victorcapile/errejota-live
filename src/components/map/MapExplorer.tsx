@@ -1266,7 +1266,7 @@ export function MapExplorer({
 
             {selectedSafetyFacility ? (
               <div
-                className="panel-enter absolute inset-x-0 bottom-0 z-30 flex h-[38dvh] min-h-56 max-h-[22rem] w-full flex-col rounded-t-2xl border border-line border-t-2 bg-card pb-[env(safe-area-inset-bottom)] shadow-2xl lg:inset-y-4 lg:right-4 lg:left-auto lg:h-auto lg:min-h-0 lg:max-h-none lg:w-[23rem] lg:rounded-2xl lg:border lg:border-t-2"
+                className="panel-enter absolute inset-x-0 bottom-0 z-30 flex h-[50dvh] min-h-64 max-h-[28rem] w-full flex-col rounded-t-2xl border border-line border-t-2 bg-card pb-[env(safe-area-inset-bottom)] shadow-2xl lg:inset-y-4 lg:right-4 lg:left-auto lg:h-auto lg:min-h-0 lg:max-h-none lg:w-[23rem] lg:rounded-2xl lg:border lg:border-t-2"
                 style={{
                   borderTopColor:
                     "var(--stage-color, var(--theme-accent))",
